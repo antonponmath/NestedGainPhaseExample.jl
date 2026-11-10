@@ -10,7 +10,7 @@ using PhaseSectors: PhaseSector, sectors!
 const _COL = Dict(
     :G1_LINE => :indianred,
     :G2_LINE => :cornflowerblue,
-    :G1_FILL => (:indianred, 0.1),
+    :G1_FILL => (:indianred1, 0.1),
     :G2_FILL => (:cornflowerblue, 0.1),
     :SIMPLE => :darkslategray,
     :PARALLEL => :darkslategray,
