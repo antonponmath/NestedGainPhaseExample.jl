@@ -20,7 +20,7 @@ function construct_system(p1, p2, f1, f2)
 end
 
 G1, G1ss = construct_system(
-    0.1 * g(10) * d(1.1),
+    0.1 * g(10) * d(1.3),
     0.07 * g(20) * d(1),
     0.9 * h(1),
     0.8 * h(2)
@@ -37,7 +37,7 @@ G2, G2ss = construct_system(
 ## SAMPLING SETUP
 
 ω_bounds = (1.0e-2, 1.0e3)
-ω = logrange(ω_bounds...; length = 1000)
+ω = logrange(ω_bounds...; length = 10000)
 
 Ns = 500
 
