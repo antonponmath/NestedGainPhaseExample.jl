@@ -9,17 +9,17 @@ using PhaseSectors: PhaseSector, sectors!
 
 const _COL = Dict(
     :G1_LINE => :indianred,
-    :G2_LINE => :cornflowerblue,
+    :G2_LINE => :deepskyblue3,
     :G1_FILL => (:indianred1, 0.1),
-    :G2_FILL => (:cornflowerblue, 0.1),
+    :G2_FILL => (:steelblue, 0.1),
     :SIMPLE => :darkslategray,
     :PARALLEL => :darkslategray,
-    :INNER_UNITY => :cornflowerblue,
+    :INNER_UNITY => :deepskyblue3,
     :OUTER_UNITY => :indianred,
-    :STABLE_FILL => :lavenderblush,
-    :UNSTABLE_FILL => :thistle4,
-    :STABLE_TEXT => :thistle4,
-    :UNSTABLE_TEXT => :lavenderblush,
+    :STABLE_FILL => :gray98,
+    :UNSTABLE_FILL => :slategray,
+    :STABLE_TEXT => :darkslategray,
+    :UNSTABLE_TEXT => :white,
 )
 
 function plot_results(;
@@ -43,7 +43,7 @@ function plot_results(;
     set_theme!(
         fonts = fonts_makie,
         fontsize = 10,
-        linewidth = 1
+        linewidth = 1.2
     )
 
     inch = 72
@@ -90,11 +90,13 @@ function plot_results(;
     lines!(
         ax_gain, ω, γ1;
         color = _COL[:G1_LINE],
+        linewidth = 1.3,
         label = L"\Vert \mathrm\mathbf{G}_1 \Vert"
     )
     lines!(
         ax_gain, ω, γ2;
         color = _COL[:G2_LINE],
+        linewidth = 1.3,
         label = L"\Vert \mathrm\mathbf{G}_2 \Vert"
     )
 
@@ -146,9 +148,10 @@ function plot_results(;
     translate!(bg_dom, 0, 0, -100)
     text!(
         [tuple.(μ1_bounds, μ2_bounds)...];
-        offset = [(25, 18), (-25, -18)],
+        offset = [(55, 45), (-15, -20)],
         text = ["stable", "unstable"],
-        font = :sansbolditalic,
+        font = :sansitalic,
+        fontsize = 9,
         color = [_COL[:STABLE_TEXT], _COL[:UNSTABLE_TEXT]],
         align = [(:left, :bottom), (:right, :top)]
     )
@@ -159,20 +162,24 @@ function plot_results(;
     lines_dom_simple = lines!(
         ax_dom, clip_μ.(dom_simple);
         color = _COL[:SIMPLE],
-        linestyle = :dot
+        linewidth = 1.3,
+        linestyle = :dot,
     )
     lines_dom_parallel = lines!(
         ax_dom, clip_μ.(dom_parallel);
-        color = _COL[:PARALLEL]
+        color = _COL[:PARALLEL],
+        linewidth = 1.3,
     )
     lines_dom_inner_unity = lines!(
         ax_dom, clip_μ.(dom_inner_unity);
-        color = _COL[:INNER_UNITY]
+        color = _COL[:INNER_UNITY],
+        linewidth = 1.3,
     )
     μ1, μ2 = dom_outer_unity[end]
     lines_dom_outer_unity = lines!(
         ax_dom, [dom_outer_unity; (μ1_bounds[1], μ1 * μ2 / μ1_bounds[1])];
-        color = _COL[:OUTER_UNITY]
+        color = _COL[:OUTER_UNITY],
+        linewidth = 1.3,
     )
 
     Legend(
@@ -187,13 +194,11 @@ function plot_results(;
             L"(\mu_1 \mathrm\mathbf{G}_1 \:⇌\: \mathrm{I}) \:⇌\: \mu_2 \mathrm\mathbf{G}_2",
             L"(\mu_1 \mathrm\mathbf{G}_1 \:⇌\: \mu_2 \mathrm\mathbf{G}_2) \:⇌\: \mathrm{I}",
         ],
-        "Decomposition options:",
+        "Boundary of the unconditional stability domain\napproximated via different decompositions:",
         titlefont = :regular,
-        halign = :left,
-        titlehalign = :left,
         framevisible = false,
         padding = (0, 0, 0, 0),
-        patchsize = (20, 0),
+        patchsize = (18, 0),
         tellheight = true,
         tellwidth = false
     )

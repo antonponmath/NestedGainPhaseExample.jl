@@ -2,6 +2,8 @@
 
 Numerical example for the paper [[1]](#1).
 
+**Only $2\times 2$-systems are supported.**
+
 ## How to Run
 
 Inside the repo, start Julia and enter:
